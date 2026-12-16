@@ -1,0 +1,11 @@
+AngelEnchants
+Copyright (c) 2026 AngelEnchants Team
+
+AngelEnchants is a rewrite of the plugin "FusionEnchants" (package
+wtf.fayosa.reallyenchants). The set of enchantments (Drill, Telepathy,
+Woodcutter, Lightner, Stealer, Wisdom) and the item/config layout originate
+from that plugin. All code in this project was newly written.
+Existing FusionEnchants items remain compatible (legacy NBT keys are read).
+
+Third-party APIs used (not bundled): Spigot API (GPLv3 / LGPLv3 parts),
+VaultAPI (LGPLv3).

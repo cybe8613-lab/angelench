@@ -1,0 +1,96 @@
+# AngelEnchants
+# Copyright (c) 2026 AngelEnchants Team - MIT License
+#
+# Предметы можно писать с маской: "*_PICKAXE" (всё, что кончается на _PICKAXE),
+# "DIAMOND_*" (всё, что начинается с DIAMOND_) или точное имя, например "BOW".
+# Цвета: &6, &7 и т.д.
+
+settings:
+  # Миры, где кастомные чары НЕ работают (например спавн)
+  disabled-worlds: []
+  # Максимум дополнительных блоков за одно разрушение (защита от лагов)
+  max-blocks-per-break: 400
+  # Стоимость наложения книги в наковальне (уровни опыта)
+  anvil-cost-levels: 1
+  # Блеск предмета с чарами (без показа лишнего зачарования)
+  glow: true
+
+# Несовместимые пары чаров в формате "чар:чар". По умолчанию совместимы ВСЕ,
+# то есть на один предмет можно наложить любое количество чаров.
+# Пример: conflicts: ["lightner:stealer"]
+conflicts: []
+
+enchants:
+  drill:
+    book-name: "&6Чародейская книга"
+    book-lore:
+      - "&7Бур (Копает 3x3)"
+    item-lore: "&7Бур"
+    radius: 1
+    items: ["*_PICKAXE", "*_SHOVEL", "*_AXE"]
+
+  telepathy:
+    book-name: "&6Чародейская книга"
+    book-lore:
+      - "&7Телепатия (Перемещает сломанные блоки в инвентарь)"
+    item-lore: "&7Телепатия"
+    # Запретить ломать шалкеры с этим чаром
+    block-shulkers: true
+    items: ["*_PICKAXE", "*_SHOVEL", "*_AXE"]
+
+  autosmelt:
+    book-name: "&6Чародейская книга"
+    book-lore:
+      - "&7Автопереплавка (Руда сразу выпадает слитками)"
+    item-lore: "&7Автопереплавка"
+    # Что НЕ переплавлять (чтобы из брёвен не получался уголь)
+    exclude: ["*_LOG", "*_WOOD", "*_STEM", "*_HYPHAE"]
+    items: ["*_PICKAXE", "*_SHOVEL", "*_AXE"]
+
+  woodcutter:
+    book-name: "&6Чародейская книга"
+    book-lore:
+      - "&7Лесоруб (Срубает всё дерево)"
+    item-lore: "&7Лесоруб"
+    max-logs: 300
+    items: ["*_AXE"]
+
+  lightner:
+    book-name: "&6Чародейская книга"
+    book-lore:
+      - "&7Светлячок (Подсвечивает игрока при ударе)"
+    item-lore: "&7Светлячок"
+    duration-ticks: 200
+    items: ["*_SWORD", "*_AXE"]
+
+  stealer:
+    book-name: "&6Чародейская книга"
+    book-lore:
+      - "&7Грабитель (Забирает часть денег при убийстве игрока)"
+    item-lore: "&7Грабитель"
+    # Процент от баланса жертвы (нужен Vault)
+    percent: 50
+    # Максимум за одно убийство
+    max-amount: 45000
+    items: ["*_SWORD", "*_AXE"]
+
+  wisdom:
+    book-name: "&6Чародейская книга"
+    book-lore:
+      - "&7Мудрец (Больше опыта с мобов)"
+    item-lore: "&7Мудрец"
+    multiplier: 2.0
+    items: ["*_SWORD", "*_AXE"]
+
+messages:
+  no-permission: "&cУ вас нет прав."
+  usage: "&7Использование: &f/angelenchants give <чар> <ник> [кол-во] &7| &f/angelenchants list &7| &f/angelenchants reload"
+  unknown-enchant: "&cЭнчант не был найден. Список: /angelenchants list"
+  player-not-found: "&cИгрок не найден."
+  given: "&aВыдано &f%amount%x &a%enchant% игроку &f%player%"
+  reloaded: "&aAngelEnchants перезагружен."
+  list-header: "&6Доступные чары:"
+  shulker-blocked: "&6Телепатия &7» &cНельзя ломать шалкеры!"
+  stealer-killer: "&6Грабитель &7» &fВы получили &6%money%&f монет с игрока!"
+  stealer-victim: "&6Грабитель &7» &fВы потеряли &6%money%&f монет!"
+  

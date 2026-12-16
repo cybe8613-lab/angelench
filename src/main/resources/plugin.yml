@@ -1,0 +1,16 @@
+name: AngelEnchants
+version: '${project.version}'
+main: com.angelenchants.AngelEnchants
+api-version: '1.16'
+author: AngelEnchants Team
+description: Custom stackable enchantments - Drill, Telepathy, AutoSmelt, Woodcutter, Lightner, Stealer, Wisdom
+softdepend: [Vault, WorldGuard]
+commands:
+  angelenchants:
+    description: Give enchantment books / reload config
+    usage: /angelenchants give <enchant> <player> [amount]
+    aliases: [ae, aenchants, topkaEnchants]
+permissions:
+  angelenchants.admin:
+    description: Allows giving books and reloading AngelEnchants
+    default: op
